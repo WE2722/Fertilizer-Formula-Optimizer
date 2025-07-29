@@ -1,0 +1,18 @@
+Name,Abbr,Formula,N,P,K,SO₄,MgO,CaO,Price
+Ammonium Nitrate,AN,NH₄NO₃,33.75,0.0,0.0,0,0.0,0,0.91
+Calcium Ammonium Nitrate,CAN,CaCO₃/NH₄NO₃,27.0,0.0,0.0,0,0.0,11,1.13
+Ammonium Sulphate Nitrate,ASN,(NH₄)₂SO₄/NH₄NO₃,26.0,0.0,0.0,35,0.0,0,0.98
+Ammonium Sulphate,AS,(NH₄)₂SO₄,21.0,0.0,0.0,60,0.0,0,0.91
+Urea,,CO(NH₂)₂,46.0,0.0,0.0,0,0.0,0,0.75
+Single Superphosphate,SSP,Ca(H₂PO₄)₂,0.0,19.0,0.0,30,0.0,0,1.04
+Triple Superphosphate,TSP,Ca(H₂PO₄)₂,0.0,46.5,0.0,3,0.0,0,0.77
+Potassium Chloride,MOP,KCl,0.0,0.0,61.0,0,0.0,0,1.36
+Potassium Sulphate,SOP,K₂SO₄,0.0,0.0,50.0,45,0.0,0,1.45
+Korn-Kali,,KCl/MgSO₄,0.0,0.0,40.0,12,6.0,0,0.7
+Potassium Magnesium Sulphate,,K₂SO₄ + MgSO₄,0.0,0.0,30.0,42,10.0,0,1.23
+Di-ammonium Phosphate,DAP,(NH₄)₂HPO₄,18.0,47.0,0.0,0,0.0,0,0.89
+Mono-ammonium Phosphate,MAP,NH₄H₂PO₄,12.0,52.5,0.0,0,0.0,0,0.94
+Calcium Carbonate,,CaCO₃,0.0,0.0,0.0,0,0.0,52,1.4
+Compacted Dolomite,,CaCO₃ - MgCO₃,0.0,0.0,0.0,20,30.0,0,0.29
+Magnesium Carbonate,,MgCO₃,0.0,0.0,0.0,10,40.0,0,0.31
+Kieserite,,MgSO₄,0.0,0.0,0.0,50,26.5,0,0.23
