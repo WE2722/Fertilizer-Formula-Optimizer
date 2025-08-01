@@ -12,32 +12,32 @@
 \maketitle
 
 \section{Introduction}
-The Fertilizer Formula Optimizer is a user-friendly application designed to help users find the most cost-effective blend of raw materials to meet specific NPK (Nitrogen, Phosphorus, Potassium) fertilizer requirements. The app uses mathematical optimization to suggest blends that meet or exceed user-defined minimum nutrient targets at the lowest possible cost.
+Fertilizer Formula Optimizer v6.7 is a bilingual (English/French) application that helps users find the most cost-effective blend of raw materials to meet custom fertilizer requirements, while respecting chemical compatibility rules. The app uses mathematical optimization to suggest blends that meet or exceed user-defined minimum nutrient targets at the lowest possible cost.
 
 \section{Installation and Launch}
 \begin{enumerate}
     \item Ensure you have Python 3.10+ installed on your system.
-    \item All required Python packages (\texttt{streamlit}, \texttt{pandas}, \texttt{numpy}, \texttt{scipy}, \texttt{openpyxl}) are installed in the provided virtual environment.
-    \item To launch the application, double-click the \texttt{StartFertilizerApp.bat} file. This will open the app in your default web browser.
+    \item Install all required Python packages using \texttt{pip install -r requirements.txt}.
+    \item To launch the application, double-click the \texttt{StartFertilizerApp.bat} file or run \texttt{streamlit run app.py} in your terminal. This will open the app in your default web browser.
 \end{enumerate}
 
 \section{How the Application Works}
 \subsection{Data Management}
 \begin{itemize}
-    \item The app uses a CSV file (\texttt{raw\_materials.csv}) to store information about available raw materials, including their NPK content and price.
-    \item Users can add or delete materials using the sidebar controls. All changes are saved automatically.
+    \item The app uses a CSV file (\texttt{raw\_materials.csv}) to store information about available raw materials, including their NPK, secondary, and trace element content, and price.
+    \item Users can add, delete, or edit materials using the sidebar controls and the editable table. All changes are saved automatically.
 \end{itemize}
 
 \subsection{User Interface}
 \begin{itemize}
-    \item The sidebar allows users to input their desired minimum NPK values and select the optimization mode.
+    \item The sidebar allows users to select language (English/French), input their desired minimum NPK and (optionally) secondary/trace element values, and select the optimization mode.
     \item Three modes are available:
     \begin{enumerate}
-        \item \textbf{Optimal combination (overall cheapest):} Finds the single cheapest blend that meets or exceeds the NPK targets.
-        \item \textbf{All possible combinations:} Finds the cheapest blend for every valid subset of materials.
-        \item \textbf{Custom materials:} Allows the user to select which materials to include in the blend.
+        \item \textbf{Optimal combination (overall cheapest):} Finds the single cheapest blend that meets or exceeds all targets.
+        \item \textbf{All possible combinations:} Finds the cheapest blend for every valid, compatible subset of materials.
+        \item \textbf{Custom materials:} User selects which materials to include in the blend.
     \end{enumerate}
-    \item The main area displays editable material data, results, and download options.
+    \item The main area displays editable material data, results, warnings about chemical compatibility, and download options.
 \end{itemize}
 
 \subsection{Mathematical Optimization}
@@ -45,15 +45,17 @@ The Fertilizer Formula Optimizer is a user-friendly application designed to help
     \item The app formulates the blend problem as a linear programming (LP) task:
     \begin{itemize}
         \item \textbf{Objective:} Minimize total cost per kg of blend.
-        \item \textbf{Constraints:} The sum of all material percentages must be 100\%, and the blend must meet or exceed the user-specified minimum N, P, and K values.
+        \item \textbf{Constraints:} The sum of all material percentages must be 100\%, and the blend must meet or exceed the user-specified minimum N, P, K, and any selected secondary/trace element values.
+        \item \textbf{Compatibility:} Incompatible blends are blocked; limited compatibility is clearly indicated.
     \end{itemize}
     \item The LP is solved using \texttt{scipy.optimize.linprog}.
 \end{itemize}
 
 \section{How to Use}
 \begin{enumerate}
-    \item Launch the app using the batch file.
-    \item Enter your desired minimum NPK values in the sidebar.
+    \item Launch the app using the batch file or with \texttt{streamlit run app.py}.
+    \item Select your language (English or French) in the sidebar.
+    \item Enter your desired minimum NPK and (optionally) secondary/trace element values.
     \item Select the optimization mode.
     \item (Optional) Add or delete raw materials as needed.
     \item (Optional) Edit material data directly in the table.
@@ -64,7 +66,7 @@ The Fertilizer Formula Optimizer is a user-friendly application designed to help
 \section{Troubleshooting}
 \begin{itemize}
     \item If the app reports that \texttt{raw\_materials.csv} is missing, create the file or add at least one material.
-    \item Ensure all required Python packages are installed in the virtual environment.
+    \item Ensure all required Python packages are installed.
     \item For further help, contact the developer.
 \end{itemize}
 

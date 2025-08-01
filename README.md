@@ -1,16 +1,19 @@
-# Fertilizer Formula Optimizer
+
+# Fertilizer Formula Optimizer v6.7
 
 ## Overview
-The Fertilizer Formula Optimizer is a user-friendly application that helps users find the most cost-effective blend of raw materials to meet specific NPK (Nitrogen, Phosphorus, Potassium) fertilizer requirements. The app uses mathematical optimization to suggest blends that meet or exceed user-defined minimum nutrient targets at the lowest possible cost.
+Fertilizer Formula Optimizer is a bilingual (English/French) application that helps users find the most cost-effective blend of raw materials to meet custom fertilizer requirements, while respecting chemical compatibility rules. The app uses mathematical optimization to suggest blends that meet or exceed user-defined minimum nutrient targets at the lowest possible cost.
 
 ## Features
-- Add, edit, or delete raw materials and their NPK values/prices.
-- Choose between three optimization modes:
-  - **Optimal combination (overall cheapest):** Finds the single cheapest blend that meets or exceeds the NPK targets.
-  - **All possible combinations:** Finds the cheapest blend for every valid subset of materials.
-  - **Custom materials:** Allows the user to select which materials to include in the blend.
+- Add, edit, or delete raw materials and their nutrient values/prices (N, P, K, secondary, and trace elements).
+- Three optimization modes:
+  - **Optimal combination (overall cheapest):** Finds the single cheapest blend that meets or exceeds all targets.
+  - **All possible combinations:** Finds the cheapest blend for every valid, compatible subset of materials.
+  - **Custom materials:** User selects which materials to include in the blend.
+- Chemical compatibility rules: warns or blocks incompatible blends.
 - Download results as Excel files.
-- Simple, interactive interface.
+- Fully translated interface (English/French). Switch language instantly.
+- Modern, interactive UI with editable tables and filters.
 
 ## Installation
 
@@ -34,12 +37,13 @@ The Fertilizer Formula Optimizer is a user-friendly application that helps users
 
 ## Usage
 
-1. Enter your desired minimum NPK values in the sidebar.
-2. Select the optimization mode.
-3. (Optional) Add or delete raw materials as needed.
-4. (Optional) Edit material data directly in the table.
-5. Click the appropriate button to start the optimization or view all combinations.
-6. Review the suggested blend(s) and download results as Excel if desired.
+1. Select your language (English or French) in the sidebar.
+2. Enter your desired minimum NPK and (optionally) secondary/trace element values.
+3. Select the optimization mode.
+4. (Optional) Add or delete raw materials as needed.
+5. (Optional) Edit material data directly in the table.
+6. Click the appropriate button to start the optimization or view all combinations.
+7. Review the suggested blend(s) and download results as Excel if desired.
 
 ## Troubleshooting
 
@@ -48,5 +52,4 @@ The Fertilizer Formula Optimizer is a user-friendly application that helps users
 - For further help, contact the developer.
 
 ## Credits
-
 Developed by Wiame el hafid & houssam rjili, July 2025.
