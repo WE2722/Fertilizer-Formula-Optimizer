@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+
+% Beautiful font packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathpazo} % Palatino font
+\usepackage[scaled=0.95]{helvet} % Helvetica for sans serif
+\usepackage{courier} % Courier for monospace
+
+% Layout and spacing
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% Graphics and colors
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shadows,shapes.geometric}
+
+% Enhanced sections and formatting
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% Lists and tables
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+
+% Links and references
+\usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black]{hyperref}
+
+% Math and symbols
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+
+% Code listings
+\usepackage{listings}
+\usepackage{fancyvrb}
+
+% Define custom colors
+\definecolor{primaryblue}{RGB}{41, 128, 185}
+\definecolor{secondarygreen}{RGB}{39, 174, 96}
+\definecolor{warningorange}{RGB}{230, 126, 34}
+\definecolor{dangerred}{RGB}{231, 76, 60}
+\definecolor{lightgray}{RGB}{236, 240, 241}
+\definecolor{darkgray}{RGB}{52, 73, 94}
+
+% Custom section formatting
+\titleformat{\section}
+  {\Large\bfseries\color{primaryblue}}
+  {\thesection}{1em}{}
+  [\titlerule[0.8pt]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{darkgray}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{darkgray}}
+  {\thesubsubsection}{1em}{}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{primaryblue}{\textbf{Fertilizer Formula Optimizer}}}
+\fancyhead[R]{\textcolor{darkgray}{\textit{User Guide}}}
+\fancyfoot[C]{\textcolor{darkgray}{Page \thepage\ of \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primaryblue}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{primaryblue}\leaders\hrule height \footrulewidth\hfill}}
+
+% Fix header spacing
+\setlength{\headheight}{14pt}
+
+% Custom boxes for tips, warnings, etc.
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{tipbox}{
+  colback=secondarygreen!10,
+  colframe=secondarygreen,
+  boxrule=1pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  enhanced,
+  drop shadow,
+  title={\textbf{\textcolor{white}{�� Tip}}},
+  colbacktitle=secondarygreen,
+  coltitle=white,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{warningbox}{
+  colback=warningorange!10,
+  colframe=warningorange,
+  boxrule=1pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  enhanced,
+  drop shadow,
+  title={\textbf{\textcolor{white}{⚠ Warning}}},
+  colbacktitle=warningorange,
+  coltitle=white,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{importantbox}{
+  colback=dangerred!10,
+  colframe=dangerred,
+  boxrule=1pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  enhanced,
+  drop shadow,
+  title={\textbf{\textcolor{white}{�� Important}}},
+  colbacktitle=dangerred,
+  coltitle=white,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{infobox}{
+  colback=primaryblue!10,
+  colframe=primaryblue,
+  boxrule=1pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  enhanced,
+  drop shadow,
+  title={\textbf{\textcolor{white}{ℹ Information}}},
+  colbacktitle=primaryblue,
+  coltitle=white,
+  fonttitle=\bfseries
+}
+
+% Document metadata
+\title{
+  \vspace{-2cm}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, xshift=1cm, yshift=-1cm] at (current page.north west) {
+      \begin{tikzpicture}
+        \fill[primaryblue] (0,0) rectangle (18.5,3);
+        \node[white, font=\Huge\bfseries] at (3.5,2) {Fertilizer Formula Optimizer};
+        \node[white, font=\Large] at (6.5,0.8) {Complete User Guide};
+      \end{tikzpicture}
+    };
+  \end{tikzpicture}
+  \vspace{3cm}
+}
+\author{}
+\date{\today}
+
+\begin{document}
+
+% Use empty page style for title page
+\thispagestyle{empty}
+\maketitle
+
+\vspace{2cm}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[rounded corners=10pt, fill=lightgray, minimum width=12cm, minimum height=4cm] (box) {};
+  \node[text width=10cm, align=center] at (box.center) {
+    \Large\textbf{\textcolor{primaryblue}{Agricultural Optimization Made Simple}}\\[0.5cm]
+    \normalsize This comprehensive guide will help you master the Fertilizer Formula Optimizer, a powerful tool for creating cost-effective and compatible fertilizer blends tailored to your specific crop requirements.
+  };
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+% Start fancy page style from table of contents onwards
+\pagestyle{fancy}
+\tableofcontents
+
+\newpage
+
+\section{Introduction}
+
+The \textbf{Fertilizer Formula Optimizer} is a sophisticated web application designed to help agricultural professionals, researchers, and farmers create optimal fertilizer blends. The application uses advanced linear programming algorithms to find the most cost-effective combinations of raw materials while ensuring all nutritional requirements are met and material compatibility is maintained.
+
+\begin{infobox}
+The application supports both French and English languages and provides real-time optimization with comprehensive compatibility checking between different fertilizer materials.
+\end{infobox}
+
+\subsection{Key Features}
+
+\begin{itemize}[leftmargin=2em, itemsep=0.5em]
+    \item \textbf{Multi-mode Optimization}: Choose from optimal single solutions, comprehensive combination analysis, or custom material selection
+    \item \textbf{Compatibility Analysis}: Automatic detection of incompatible material combinations with detailed warnings
+    \item \textbf{Comprehensive Nutrient Support}: Primary nutrients (N, P, K), secondary elements (SO₄, CaO, MgO, S), and trace elements
+    \item \textbf{Cost Optimization}: Find the most economical solutions while meeting all nutritional targets
+    \item \textbf{Data Management}: Built-in material database with easy editing and expansion capabilities
+    \item \textbf{Export Functionality}: Download results in Excel format for further analysis
+\end{itemize}
+
+\subsection{System Requirements}
+
+The application runs in any modern web browser and requires:
+\begin{itemize}[leftmargin=2em]
+    \item Internet connection for initial loading
+    \item Modern web browser (Chrome, Firefox, Safari, Edge)
+    \item JavaScript enabled
+    \item Minimum screen resolution: 1024×768
+\end{itemize}
+
+\section{Getting Started}
+
+\subsection{Initial Setup}
+
+Before using the application, ensure you have the following files in your project directory:
+
+\begin{itemize}[leftmargin=2em]
+    \item \texttt{translations.py} - Language translation definitions
+    \item \texttt{incompatibility\_rules.py} - Material compatibility rules
+    \item \texttt{raw\_materials.csv} - Database of available materials
+\end{itemize}
+
+\begin{warningbox}
+The application will not start without these essential files. Make sure all files are properly configured before launching.
+\end{warningbox}
+
+\subsection{Language Selection}
+
+The application supports bilingual operation:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{French (Français ����)}: Default language for French-speaking users
+    \item \textbf{English ����}: Full English translation available
+\end{itemize}
+
+Language can be changed at any time using the buttons in the sidebar. The interface will immediately update to reflect your selection.
+
+\section{Understanding the Interface}
+
+\subsection{Main Layout}
+
+The application interface is organized into several key areas:
+
+\begin{enumerate}[leftmargin=2em, itemsep=0.5em]
+    \item \textbf{Sidebar (Left)}: Configuration options, targets, and material management
+    \item \textbf{Main Area (Center)}: Data editor and results display
+    \item \textbf{Top Bar}: Title and subtitle information
+\end{enumerate}
+
+\subsection{Sidebar Components}
+
+\subsubsection{Nutrient Target Configuration}
+
+\textbf{Primary Nutrients}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{N (Nitrogen)}: 0-100\% range
+    \item \textbf{P (Phosphorus)}: 0-100\% range  
+    \item \textbf{K (Potassium)}: 0-100\% range
+\end{itemize}
+
+\textbf{Secondary Elements}
+Select from: SO₄, CaO, MgO, S
+
+\textbf{Trace Elements}
+Select from: Fe, Mn, Mo, Cu, B, Zn, Cl, Na, Co, V, Si
+
+\begin{tipbox}
+Only specify targets for nutrients you actually need. Leaving unnecessary targets at zero will improve optimization performance and reduce costs.
+\end{tipbox}
+
+\subsubsection{Operation Modes}
+
+\textbf{1. Optimal Mode}
+\begin{itemize}[leftmargin=2em]
+    \item Finds the single best solution using all available materials
+    \item Prioritizes cost efficiency while meeting all requirements
+    \item Provides compatibility analysis and warnings
+\end{itemize}
+
+\textbf{2. All Combinations Mode}
+\begin{itemize}[leftmargin=2em]
+    \item Explores multiple possible combinations
+    \item Allows comparison of different approaches
+    \item Generates comprehensive result tables
+    \item Supports Excel export for detailed analysis
+\end{itemize}
+
+\textbf{3. Custom Mode}
+\begin{itemize}[leftmargin=2em]
+    \item Work with a specific subset of materials
+    \item Useful for testing particular combinations
+    \item Ideal when certain materials are unavailable or restricted
+\end{itemize}
+
+\section{Material Database Management}
+
+\subsection{Viewing and Editing Materials}
+
+The data editor provides a comprehensive view of all available materials with the following columns:
+
+\begin{longtable}{|p{3cm}|p{10cm}|}
+\hline
+\textbf{Column} & \textbf{Description} \\
+\hline
+Name & Full material name (e.g., "Ammonium Sulfate") \\
+\hline
+Abbr & Abbreviated form (e.g., "AS") \\
+\hline
+Price & Cost per kilogram in euros (€/kg) \\
+\hline
+N, P, K & Primary nutrient percentages \\
+\hline
+SO₄, CaO, MgO, S & Secondary element percentages \\
+\hline
+Fe, Mn, Mo, etc. & Trace element percentages \\
+\hline
+\end{longtable}
+
+\begin{tipbox}
+Click directly on any cell in the data editor to modify values. Changes are automatically saved to the CSV file.
+\end{tipbox}
+
+\subsection{Adding New Materials}
+
+To add a new material:
+
+\begin{enumerate}[leftmargin=2em]
+    \item Expand the "Materials Management" section in the sidebar
+    \item Fill in the material name and abbreviation
+    \item Set the price per kilogram
+    \item Enter nutrient percentages for all relevant elements
+    \item Click "Add Material" to save
+\end{enumerate}
+
+\subsection{Removing Materials}
+
+To delete materials:
+
+\begin{enumerate}[leftmargin=2em]
+    \item In the Materials Management section, select materials to delete
+    \item Use the multi-select dropdown to choose multiple materials
+    \item Click the "Delete" button to remove selected items
+    \item Confirm the deletion when prompted
+\end{enumerate}
+
+\begin{warningbox}
+Deleted materials cannot be recovered unless you have a backup of your CSV file. Consider backing up your data before making major changes.
+\end{warningbox}
+
+\section{Understanding Compatibility}
+
+\subsection{Compatibility Status Types}
+
+The application categorizes material combinations into three types:
+
+\textbf{✅ Fully Compatible}
+\begin{itemize}[leftmargin=2em]
+    \item Materials can be mixed without restrictions
+    \item No special handling or storage requirements
+    \item Safe for immediate use
+\end{itemize}
+
+\textbf{⚠ Limited Compatibility}
+\begin{itemize}[leftmargin=2em]
+    \item Materials can be mixed under specific conditions
+    \item May require special handling, storage, or timing
+    \item Review warnings carefully before proceeding
+\end{itemize}
+
+\textbf{❌ Incompatible}
+\begin{itemize}[leftmargin=2em]
+    \item Materials should not be mixed together
+    \item May cause chemical reactions, precipitation, or safety hazards
+    \item These combinations are automatically excluded from solutions
+\end{itemize}
+
+\subsection{Compatibility Warning Details}
+
+When limited compatibility is detected, the application provides detailed information:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Conditions}: Specific circumstances under which mixing is acceptable
+    \item \textbf{Chemical}: Chemical reactions or interactions to be aware of
+    \item \textbf{Physical}: Physical changes that may occur
+    \item \textbf{Storage}: Special storage requirements for the mixture
+    \item \textbf{Safety}: Safety precautions and protective measures needed
+\end{itemize}
+
+\begin{importantbox}
+Always review compatibility warnings thoroughly. Limited compatibility doesn't mean unusable, but it does require careful consideration of your specific application and handling capabilities.
+\end{importantbox}
+
+\section{Optimization Modes Guide}
+
+\subsection{Optimal Mode}
+
+\textbf{When to Use}
+\begin{itemize}[leftmargin=2em]
+    \item You need a single, best solution quickly
+    \item Cost is the primary consideration
+    \item You're working with all available materials
+\end{itemize}
+
+\textbf{How It Works}
+\begin{enumerate}[leftmargin=2em]
+    \item Set your nutrient targets
+    \item Click anywhere outside the sidebar to trigger optimization
+    \item Review the suggested solution and compatibility warnings
+    \item Compare alternative solutions if available
+\end{enumerate}
+
+\textbf{Understanding Results}
+
+The optimal mode may present up to two solutions:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Primary Solution}: The lowest-cost option (may have limited compatibility)
+    \item \textbf{Alternative Solution}: Fully compatible option (if different from primary)
+\end{itemize}
+
+\subsection{All Combinations Mode}
+
+\textbf{When to Use}
+\begin{itemize}[leftmargin=2em]
+    \item You want to explore multiple possibilities
+    \item You need to compare different approaches
+    \item You're researching optimal material combinations
+    \item You want comprehensive data for analysis
+\end{itemize}
+
+\textbf{Configuration Options}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Maximum Materials Slider}: Limits the complexity of combinations (1-10 materials)
+    \item \textbf{Search Depth}: Controls how thoroughly the algorithm searches (affects performance)
+\end{itemize}
+
+\textbf{Filtering and Sorting}
+
+Once results are generated, you can:
+
+\begin{itemize}[leftmargin=2em]
+    \item Sort by cost (ascending or descending)
+    \item Filter by compatibility status
+    \item Filter by number of materials used
+    \item Search for combinations containing specific ingredients
+\end{itemize}
+
+\begin{tipbox}
+Use the Excel export feature to perform advanced analysis in spreadsheet software. This is particularly useful for large result sets.
+\end{tipbox}
+
+\subsection{Custom Mode}
+
+\textbf{When to Use}
+\begin{itemize}[leftmargin=2em]
+    \item Testing specific material combinations
+    \item Working with limited inventory
+    \item Avoiding certain materials due to availability or policy
+    \item Educational or research purposes
+\end{itemize}
+
+\textbf{Setup Process}
+\begin{enumerate}[leftmargin=2em]
+    \item Select "Custom Mode" from the dropdown
+    \item Choose specific materials from the multi-select list
+    \item Ensure you have at least 2 materials selected
+    \item Set your nutrient targets as usual
+    \item The optimization will only consider your selected materials
+\end{enumerate}
+
+\section{Interpreting Results}
+
+\subsection{Solution Display Format}
+
+Each solution includes the following information:
+
+\textbf{Material Usage Table}
+\begin{itemize}[leftmargin=2em]
+    \item Material name and percentage to use
+    \item Price per kilogram
+    \item Cost contribution to the final blend
+\end{itemize}
+
+\textbf{Cost Summary}
+\begin{itemize}[leftmargin=2em]
+    \item Total cost per kilogram of final blend
+    \item Compatibility status indicator
+    \item Cost comparison between alternatives (when available)
+\end{itemize}
+
+\textbf{Nutrient Analysis}
+\begin{itemize}[leftmargin=2em]
+    \item Target vs. achieved levels for each nutrient
+    \item Status indicators (✅ met, ❌ not met)
+    \item Actual percentage delivered in final blend
+\end{itemize}
+
+\subsection{Solution Comparison}
+
+When multiple solutions are available, the application provides:
+
+\begin{itemize}[leftmargin=2em]
+    \item Side-by-side cost comparison
+    \item Percentage difference in cost
+    \item Compatibility trade-off analysis
+    \item Recommendation guidance
+\end{itemize}
+
+\section{Performance Optimization}
+
+\subsection{Improving Search Speed}
+
+\textbf{Limit Search Depth}
+\begin{itemize}[leftmargin=2em]
+    \item Lower values (3-5): Faster results, may miss optimal solutions
+    \item Higher values (8-10): More thorough search, slower performance
+    \item Recommended: 6-7 for most applications
+\end{itemize}
+
+\textbf{Reduce Material Count}
+\begin{itemize}[leftmargin=2em]
+    \item Remove unused materials from your database
+    \item Use Custom Mode to focus on relevant materials
+    \item Consider creating separate databases for different crop types
+\end{itemize}
+
+\textbf{Optimize Targets}
+\begin{itemize}[leftmargin=2em]
+    \item Only set targets for nutrients you actually need
+    \item Avoid setting very low targets (< 0.1\%) unless necessary
+    \item Use realistic target ranges based on crop requirements
+\end{itemize}
+
+\subsection{Memory Management}
+
+The application uses intelligent caching to improve performance:
+
+\begin{itemize}[leftmargin=2em]
+    \item Compatibility checks are cached for repeated use
+    \item Data loading is optimized with 5-minute cache duration
+    \item Large result sets are limited to prevent memory issues
+\end{itemize}
+
+\section{Troubleshooting}
+
+\subsection{Common Issues and Solutions}
+
+\textbf{No Solutions Found}
+
+Possible causes and solutions:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Targets too high}: Reduce nutrient targets to achievable levels
+    \item \textbf{Incompatible materials}: Check if selected materials can be mixed
+    \item \textbf{Insufficient materials}: Add more materials to your database
+    \item \textbf{Price issues}: Ensure all materials have realistic prices > 0
+\end{itemize}
+
+\textbf{Slow Performance}
+
+Performance improvements:
+\begin{itemize}[leftmargin=1em]
+    \item Reduce search depth limit
+    \item Use Custom Mode with fewer materials
+    \item Close other browser tabs
+    \item Refresh the page to clear cache
+\end{itemize}
+
+\textbf{Data Not Saving}
+
+Check the following:
+\begin{itemize}[leftmargin=2em]
+    \item File permissions for the CSV file
+    \item Browser JavaScript is enabled
+    \item No browser extensions blocking data access
+    \item Sufficient disk space available
+\end{itemize}
+
+\subsection{Error Messages}
+
+\textbf{"File not found" errors}
+\begin{itemize}[leftmargin=2em]
+    \item Ensure all required files are in the correct directory
+    \item Check file naming (case-sensitive on some systems)
+    \item Verify file formats (CSV for materials, Python for rules/translations)
+\end{itemize}
+
+\textbf{"No compatible solutions" warnings}
+\begin{itemize}[leftmargin=2em]
+    \item Review your material selection for incompatibilities
+    \item Consider adjusting nutrient targets
+    \item Add more compatible materials to your database
+\end{itemize}
+
+\section{Best Practices}
+
+\subsection{Database Management}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Regular Backups}: Save copies of your CSV file before major changes
+    \item \textbf{Consistent Naming}: Use clear, standardized names for materials
+    \item \textbf{Accurate Data}: Verify nutrient percentages from reliable sources
+    \item \textbf{Price Updates}: Keep prices current for accurate cost optimization
+    \item \textbf{Documentation}: Maintain notes about material sources and specifications
+\end{itemize}
+
+\subsection{Optimization Strategy}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Start Simple}: Begin with primary nutrients (N-P-K) before adding secondary elements
+    \item \textbf{Realistic Targets}: Base targets on actual crop requirements, not theoretical maximums
+    \item \textbf{Consider Compatibility}: Factor in your mixing and handling capabilities
+    \item \textbf{Cost vs. Risk}: Balance lowest cost against compatibility concerns
+    \item \textbf{Validate Results}: Cross-check optimization results with agronomic knowledge
+\end{itemize}
+
+\subsection{Safety Considerations}
+
+\begin{importantbox}
+Always follow proper safety protocols when handling fertilizer materials. The compatibility warnings in this software are for guidance only and do not replace professional chemical safety assessment.
+\end{importantbox}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Material Safety Data Sheets}: Review MSDS for all materials before use
+    \item \textbf{Personal Protective Equipment}: Use appropriate PPE when mixing fertilizers
+    \item \textbf{Ventilation}: Ensure adequate ventilation in mixing areas
+    \item \textbf{Storage}: Follow manufacturer recommendations for storage conditions
+    \item \textbf{Professional Consultation}: Consult with agricultural professionals for complex blends
+\end{itemize}
+
+\section{Advanced Features}
+
+\subsection{Excel Export Functionality}
+
+The Excel export feature provides:
+
+\begin{itemize}[leftmargin=2em]
+    \item Complete result datasets for further analysis
+    \item Formatted tables ready for printing or sharing
+    \item Compatibility with most spreadsheet software
+    \item Filtered results based on your current view settings
+\end{itemize}
+
+\textbf{Using Excel Exports}
+\begin{enumerate}[leftmargin=2em]
+    \item Apply desired filters to your results
+    \item Click the "Download Excel" button
+    \item Open the downloaded file in Excel or similar software
+    \item Use pivot tables and charts for advanced analysis
+\end{enumerate}
+
+\subsection{Compatibility Rule Customization}
+
+Advanced users can modify the \texttt{incompatibility\_rules.py} file to:
+
+\begin{itemize}[leftmargin=2em]
+    \item Add new material combinations
+    \item Modify existing compatibility rules
+    \item Customize warning messages and conditions
+    \item Implement region-specific regulations
+\end{itemize}
+
+\begin{warningbox}
+Modifying compatibility rules requires Python programming knowledge. Always backup the original file before making changes.
+\end{warningbox}
+
+\section{Conclusion}
+
+The Fertilizer Formula Optimizer provides a powerful, user-friendly solution for creating cost-effective and safe fertilizer blends. By following this user guide, you can:
+
+\begin{itemize}[leftmargin=2em]
+    \item Efficiently navigate the application interface
+    \item Configure optimal nutrient targets for your crops
+    \item Understand and manage material compatibility
+    \item Interpret and act on optimization results
+    \item Troubleshoot common issues independently
+\end{itemize}
+
+\begin{tipbox}
+Remember that this tool is designed to assist your decision-making process, not replace professional agronomic expertise. Always validate results with local agricultural knowledge and regulations.
+\end{tipbox}
+
+\subsection{Support and Updates}
+
+For additional support or to report issues:
+\begin{itemize}[leftmargin=2em]
+    \item Check the troubleshooting section for common solutions
+    \item Verify all required files are properly configured
+    \item Ensure you're using a supported web browser
+    \item Consider reaching out to your system administrator for technical issues
+\end{itemize}
+
+\vspace{2cm}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[rounded corners=5pt, fill=primaryblue!10, minimum width=10cm, minimum height=2cm] (box) {};
+  \node[text width=8cm, align=center] at (box.center) {
+    \textbf{\textcolor{primaryblue}{Happy Optimizing!}}\\
+    \textit{Efficient fertilizer formulation for sustainable agriculture}
+  };
+\end{tikzpicture}
+\end{center}
+
+\end{document}
